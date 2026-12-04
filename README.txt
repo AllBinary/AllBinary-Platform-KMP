@@ -1,4 +1,4 @@
-                             AllBinary Platform KMP
+                             AllBinary Platform Kotlin Multiplatform (KMP)
 
 What is it?
 
