@@ -42,6 +42,83 @@ open public class BuildingInfoHudPaintable : SelectionHudPaintable {
             // if statement needs to be on the same line and ternary does not work the same way.
             return BuildingInfoHudPaintable.instance
         }
+
+        open public class BuildingNumberHud : NumberStringHud {
+
+            /*Static stuff is not allowed for Kotlin inner classescompanion object {
+             */
+            /*
+            }
+                */
+
+            private val baseTextX: Int
+
+            private val baseY: Int
+
+            private val row: Int
+
+            private val prefixLength: Int
+
+            private val positionBeforeMeasurement: Boolean
+
+            constructor(
+                label: String,
+                maximum: Int,
+                basicHudFactory: BasicHudFactory,
+                basicColor: BasicColor,
+                baseTextX: Int,
+                baseY: Int,
+                row: Int,
+                prefixLength: Int,
+                positionBeforeMeasurement: Boolean,
+            ) : super(
+                label,
+                maximum,
+                basicHudFactory!!.ABSOLUTE,
+                basicHudFactory!!.HORIZONTAL,
+                0,
+                basicColor,
+            ) {
+                // var label = label
+                // var maximum = maximum
+                // var basicHudFactory = basicHudFactory
+                // var basicColor = basicColor
+                // var baseTextX = baseTextX
+                // var baseY = baseY
+                // var row = row
+                // var prefixLength = prefixLength
+                // var positionBeforeMeasurement = positionBeforeMeasurement
+
+                // For kotlin this is before the body of the constructor.
+
+                this.baseTextX = baseTextX
+                this.baseY = baseY
+                this.row = row
+                this.prefixLength = prefixLength
+                this.positionBeforeMeasurement = positionBeforeMeasurement
+            }
+
+            override fun updateMeasurement(graphics: Graphics)
+                // nullable = true from not(false or (false and false)) = true
+            {
+                // var graphics = graphics
+
+                if (!this.positionBeforeMeasurement) {
+
+                    super.updateMeasurement(graphics)
+                }
+
+                var font: Font = graphics.getFont()!!
+
+                this.updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight()
+                this.updateMaxHeight = this.baseY + this.row * font.getHeight()
+
+                if (this.positionBeforeMeasurement) {
+
+                    super.updateMeasurement(graphics)
+                }
+            }
+        }
     }
 
     val logUtil: LogUtil = LogUtil.getInstance()!!
@@ -74,8 +151,6 @@ open public class BuildingInfoHudPaintable : SelectionHudPaintable {
 
         try {
 
-            var index: Int = 0
-
             var basicHudFactory: BasicHudFactory = BasicHudFactory.getInstance()!!
 
             var basicColor: BasicColor = this.getBasicColorP()!!
@@ -84,151 +159,54 @@ open public class BuildingInfoHudPaintable : SelectionHudPaintable {
 
             var y: Int = this.y
 
-            var firstIndex: Int = index
-
-            open class ProductivityNumberStringHud : NumberStringHud {
-
-                constructor() :
-                    super(
-                        "Productivity:",
-                        999,
-                        basicHudFactory!!.ABSOLUTE,
-                        basicHudFactory!!.HORIZONTAL,
-                        0,
-                        basicColor,
-                    ) {
-
-                    // For kotlin this is before the body of the constructor.
-
-                }
-
-                override fun updateMeasurement(graphics: Graphics)
-                    // nullable = true from not(false or (false and false)) = true
-                {
-                    // var graphics = graphics
-
-                    var font: Font = graphics.getFont()!!
-
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((firstIndex + 1) * font.getHeight())
-                    super.updateMeasurement(graphics)
-                }
-            }
-
-            // Otherwise - statement - EmptyStmt
-
-            productivityHud = ProductivityNumberStringHud()
-            index++
-
-            var secondIndex: Int = index
-
-            open class EfficiencyNumberStringHud : NumberStringHud {
-
-                constructor() :
-                    super(
-                        "Efficiency:",
-                        999,
-                        basicHudFactory!!.ABSOLUTE,
-                        basicHudFactory!!.HORIZONTAL,
-                        0,
-                        basicColor,
-                    ) {
-
-                    // For kotlin this is before the body of the constructor.
-
-                }
-
-                override fun updateMeasurement(graphics: Graphics)
-                    // nullable = true from not(false or (false and false)) = true
-                {
-                    // var graphics = graphics
-                    super.updateMeasurement(graphics)
-
-                    var font: Font = graphics.getFont()!!
-
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((secondIndex + 1) * font.getHeight())
-                }
-            }
-
-            // Otherwise - statement - EmptyStmt
-
-            efficiencyHud = EfficiencyNumberStringHud()
-            index++
-
-            var HEALTH: String = this.HEALTH
-
-            var thirdIndex: Int = index
-
-            open class HealthNumberStringHud : NumberStringHud {
-
-                constructor() :
-                    super(
-                        HEALTH,
-                        99999,
-                        basicHudFactory!!.ABSOLUTE,
-                        basicHudFactory!!.HORIZONTAL,
-                        0,
-                        basicColor,
-                    ) {
-
-                    // For kotlin this is before the body of the constructor.
-
-                }
-
-                override fun updateMeasurement(graphics: Graphics)
-                    // nullable = true from not(false or (false and false)) = true
-                {
-                    // var graphics = graphics
-
-                    var font: Font = graphics.getFont()!!
-
-                    this.updateMaxWidth = textX
-                    this.updateMaxHeight = y + ((thirdIndex + 1) * font.getHeight())
-                    super.updateMeasurement(graphics)
-                }
-            }
-
-            // Otherwise - statement - EmptyStmt
-
-            var totalLength: Int = HEALTH.length + 1
-
-            healthHud = HealthNumberStringHud()
-
-            var fourthIndex: Int = index
-
-            open class MaxHealthNumberStringHud : NumberStringHud {
-
-                constructor() :
-                    super(
-                        "/ ",
-                        99999,
-                        basicHudFactory!!.ABSOLUTE,
-                        basicHudFactory!!.HORIZONTAL,
-                        0,
-                        basicColor,
-                    ) {
-
-                    // For kotlin this is before the body of the constructor.
-
-                }
-
-                override fun updateMeasurement(graphics: Graphics)
-                    // nullable = true from not(false or (false and false)) = true
-                {
-                    // var graphics = graphics
-                    super.updateMeasurement(graphics)
-
-                    var font: Font = graphics.getFont()!!
-
-                    this.updateMaxWidth = textX + (totalLength * font.getHeight())
-                    this.updateMaxHeight = y + ((fourthIndex + 1) * font.getHeight())
-                }
-            }
-
-            // Otherwise - statement - EmptyStmt
-
-            maxHealthHud = MaxHealthNumberStringHud()
+            productivityHud =
+                BuildingNumberHud(
+                    "Productivity:",
+                    999,
+                    basicHudFactory,
+                    basicColor,
+                    textX,
+                    y,
+                    1,
+                    0,
+                    true,
+                )
+            efficiencyHud =
+                BuildingNumberHud(
+                    "Efficiency:",
+                    999,
+                    basicHudFactory,
+                    basicColor,
+                    textX,
+                    y,
+                    2,
+                    0,
+                    false,
+                )
+            healthHud =
+                BuildingNumberHud(
+                    this.HEALTH,
+                    99999,
+                    basicHudFactory,
+                    basicColor,
+                    textX,
+                    y,
+                    3,
+                    0,
+                    true,
+                )
+            maxHealthHud =
+                BuildingNumberHud(
+                    "/ ",
+                    99999,
+                    basicHudFactory,
+                    basicColor,
+                    textX,
+                    y,
+                    3,
+                    this.HEALTH.length + 1,
+                    false,
+                )
         } catch (e: Exception) {
 
             var commonStrings: CommonStrings = CommonStrings.getInstance()!!

@@ -32,7 +32,7 @@ import javax.microedition.lcdui.Image
 import org.eclipse.swt.SWT
 import org.eclipse.swt.graphics.ImageData
 import org.eclipse.swt.graphics.ImageLoader
-import org.microemu.device.swt.SwtMutableImage
+import org.eclipse.swt.graphics.PaletteData
 import org.allbinary.AvianUtil
 import org.allbinary.data.resource.ResourceUtil
 import org.allbinary.graphics.PointFactory
@@ -132,7 +132,7 @@ this.widthScale= if((this.scale == 2)) {
     var FONT_ATLAS_1024: String = "/font_1024.png"
 
 
-    var image: Image = Image.createImage(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_1024))!!
+    var image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_1024))!!
 
 image.setName(canvasStrings!!.FONT_ATLAS)
 this.fontImage= this.preResourceImageUtil!!.encapsulate(image) as OpenGLESImage
@@ -148,7 +148,7 @@ this.fontImage= this.preResourceImageUtil!!.encapsulate(image) as OpenGLESImage
     var FONT_ATLAS_512: String = "/font_512.png"
 
 
-    var image: Image = Image.createImage(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_512))!!
+    var image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_512))!!
 
 image.setName(canvasStrings!!.FONT_ATLAS)
 this.fontImage= this.preResourceImageUtil!!.encapsulate(image) as OpenGLESImage
@@ -160,7 +160,7 @@ this.fontImage= this.preResourceImageUtil!!.encapsulate(image) as OpenGLESImage
     var FONT_ATLAS_512: String = "/font_512.png"
 
 
-    var image: Image = Image.createImage(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_512))!!
+    var image: Image = Image.createImageFromInputStream(ResourceUtil.getInstance()!!.getResourceAsStream(FONT_ATLAS_512))!!
 
 image.setName(canvasStrings!!.FONT_ATLAS)
 this.fontImage= this.preResourceImageUtil!!.encapsulate(image) as OpenGLESImage
@@ -206,9 +206,37 @@ PreLogUtil.putOE(commonStrings!!.EXCEPTION, this, commonStrings!!.EXCEPTION, e)
     var imageLoader: ImageLoader = ImageLoader()
 
 
-    var imageData: ImageData = image = imageimage as SwtMutableImage
-image.
-                    image.getImageData()!!
+    var width: Int = image.getWidth()
+
+
+    var height: Int = image.getHeight()
+
+
+    var pixels: IntArray = IntArray(width *height)
+
+image.getRGB(pixels, 0, width, 0, 0, width, height)
+
+    var imageData: ImageData = ImageData(width, height, 32, PaletteData(0xFF0000, 0xFF00, 0xFF))
+
+
+
+
+
+                        for (index in 0 until pixels.size)
+
+        {
+pixels[index]= 0xFFFFFF
+}
+
+
+
+
+
+                        for (row in 0 until height)
+
+        {
+imageData!!.setPixels(0, row, width, pixels, row *width)
+}
 
 imageData!!.transparentPixel= imageData!!.getPixel(0, 0)
 imageLoader!!.data= arrayOf(imageData)
@@ -375,7 +403,7 @@ _characterWidth[index]= w.toInt()
 
                         }
                             
-_characterWidth[index] *= this.widthScale
+_characterWidth[index]= (_characterWidth[index] *this.widthScale).toInt()
 }
 
 

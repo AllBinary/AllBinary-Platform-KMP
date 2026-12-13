@@ -119,7 +119,11 @@ TsUtil.getInstance()!!.gc()
     //var resource = resource
 
     
-                        if(resource.startsWith(Manager.TONE_DEVICE_LOCATOR))
+                        if(resource != 
+                                    null
+                                 && Manager.TONE_DEVICE_LOCATOR != 
+                                    null
+                                 && resource.startsWith(Manager.TONE_DEVICE_LOCATOR))
                         
                                     {
                                     

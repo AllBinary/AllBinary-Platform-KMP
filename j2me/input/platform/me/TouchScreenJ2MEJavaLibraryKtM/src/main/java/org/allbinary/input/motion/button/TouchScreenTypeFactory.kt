@@ -32,12 +32,7 @@ open public class TouchScreenTypeFactory : Object {
         }
     }
 
-    // Auto Generated
-    public constructor() : super() {}
-
-    open fun TouchScreenTypeFactory()
-        // nullable = true from not(false or (false and true)) = true
-    {
+    private constructor() : super() {
 
         var touchScreenFactory: TouchScreenFactory = TouchScreenFactory.getInstance()!!
 

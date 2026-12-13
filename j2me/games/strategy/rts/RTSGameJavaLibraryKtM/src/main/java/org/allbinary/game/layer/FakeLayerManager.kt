@@ -26,7 +26,7 @@ open public class FakeLayerManager : AllBinaryGameLayerManager, GeographicMapCom
     private var geographicMapInterfaceArray: Array<BasicGeographicMap?> =
         BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
 
-    private var geographicMapCellTypeArray: Array<GeographicMapCellType?> =
+    private var cachedGeographicMapCellTypes: Array<GeographicMapCellType?> =
         GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
 
     public constructor(
@@ -55,7 +55,7 @@ open public class FakeLayerManager : AllBinaryGameLayerManager, GeographicMapCom
     {
         // var geographicMapInterfaceArray = geographicMapInterfaceArray
         this.geographicMapInterfaceArray = geographicMapInterfaceArray
-        this.geographicMapCellTypeArray = arrayOfNulls(this.geographicMapInterfaceArray!!.size)
+        this.cachedGeographicMapCellTypes = arrayOfNulls(this.geographicMapInterfaceArray!!.size)
     }
 
     override fun geographicMapCellTypeArray()
@@ -63,6 +63,6 @@ open public class FakeLayerManager : AllBinaryGameLayerManager, GeographicMapCom
     : Array<GeographicMapCellType?> {
 
         // if statement needs to be on the same line and ternary does not work the same way.
-        return this.geographicMapCellTypeArray
+        return this.cachedGeographicMapCellTypes
     }
 }

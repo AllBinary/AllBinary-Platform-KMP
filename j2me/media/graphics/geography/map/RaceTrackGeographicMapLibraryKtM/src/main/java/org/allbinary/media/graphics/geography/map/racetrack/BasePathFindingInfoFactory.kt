@@ -57,9 +57,26 @@ open public class BasePathFindingInfoFactory : Object {
 
             private val pathFindingInfoFactory: BasePathFindingInfoFactory
 
-            public constructor(pathFindingInfoFactory: BasePathFindingInfoFactory) : super() {
+            private val geographicMapInterface: BasicGeographicMap
+
+            private val pathFindingInfo: PathFindingInfo
+
+            private val mapArray: Array<IntArray?>
+
+            public constructor(
+                pathFindingInfoFactory: BasePathFindingInfoFactory,
+                geographicMapInterface: BasicGeographicMap,
+                pathFindingInfo: PathFindingInfo,
+                mapArray: Array<IntArray?>,
+            ) : super() {
                 // var pathFindingInfoFactory = pathFindingInfoFactory
+                // var geographicMapInterface = geographicMapInterface
+                // var pathFindingInfo = pathFindingInfo
+                // var mapArray = mapArray
                 this.pathFindingInfoFactory = pathFindingInfoFactory
+                this.geographicMapInterface = geographicMapInterface
+                this.pathFindingInfo = pathFindingInfo
+                this.mapArray = mapArray
 
                 var raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory =
                     geographicMapInterface!!.getGeographicMapCellTypeFactory()!!
@@ -84,15 +101,15 @@ open public class BasePathFindingInfoFactory : Object {
 
                 try {
 
-                    var cellTypeId: Int = mapArray[row]!![column]!!
+                    var cellTypeId: Int = this.mapArray[row]!![column]!!
 
                     var geographicCellType: Int =
-                        geographicMapInterface!!.getCellTypeFromMapCellTypeInt(cellTypeId)
+                        this.geographicMapInterface!!.getCellTypeFromMapCellTypeInt(cellTypeId)
 
                     if (geographicCellType == this.startLineId) {
 
                         this.pathFindingInfoFactory!!.addStartPathFindingNode(
-                            pathFindingInfo,
+                            this.pathFindingInfo,
                             cellPosition,
                         )
                     }
@@ -102,11 +119,11 @@ open public class BasePathFindingInfoFactory : Object {
                         if (geographicCellType == this.startLineId) {
 
                             this.pathFindingInfoFactory!!.addEndPathFindingNode(
-                                pathFindingInfo,
-                                geographicMapInterface!!
+                                this.pathFindingInfo,
+                                this.geographicMapInterface!!
                                     .getGeographicMapCellPositionFactoryInterface()!!
                                     .getInstance(
-                                        geographicMapInterface,
+                                        this.geographicMapInterface,
                                         cellPosition!!.getColumn(),
                                         cellPosition!!.getRow(),
                                         tiledLayer!!.getColumns(),
@@ -117,14 +134,14 @@ open public class BasePathFindingInfoFactory : Object {
                             )
                         } else {
                             this.pathFindingInfoFactory!!.addEndPathFindingNode(
-                                pathFindingInfo,
+                                this.pathFindingInfo,
                                 cellPosition,
                             )
                         }
                     }
 
                     var raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory =
-                        geographicMapInterface!!.getGeographicMapCellTypeFactory()!!
+                        this.geographicMapInterface!!.getGeographicMapCellTypeFactory()!!
 
                     var geographicMapCellTypeFactory: GeographicMapCellTypeFactory =
                         GeographicMapCellTypeFactory.getInstance()!!
@@ -152,10 +169,10 @@ open public class BasePathFindingInfoFactory : Object {
                                 .append(commonSeps!!.BRACKET_OPEN)!!
                                 .appendint(column)!!
                                 .append("] in [")!!
-                                .appendint(mapArray!!.size)!!
+                                .appendint(this.mapArray!!.size)!!
                                 .append(commonSeps!!.BRACKET_CLOSE)!!
                                 .append(commonSeps!!.BRACKET_OPEN)!!
-                                .appendint(mapArray[0]!!.size)!!
+                                .appendint(this.mapArray[0]!!.size)!!
                                 .append(commonSeps!!.BRACKET_CLOSE)!!
                                 .toString(),
                             this,
@@ -170,7 +187,14 @@ open public class BasePathFindingInfoFactory : Object {
 
         geographicMapInterface!!
             .getGeographicMapCellPositionFactory()!!
-            .visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor(this))
+            .visit(
+                RaceTrackGeographicMapCellPositionFactoryInitVisitor(
+                    this,
+                    geographicMapInterface,
+                    pathFindingInfo,
+                    mapArray,
+                )
+            )
     }
 
     @Throws(Exception::class)

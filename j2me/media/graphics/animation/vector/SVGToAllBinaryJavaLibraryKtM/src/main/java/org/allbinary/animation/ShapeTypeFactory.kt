@@ -46,11 +46,6 @@ companion object {
 
         }
             
-            //Auto Generated
-            public constructor() : super()
-            {
-            }            
-        
     val KEY_LINE: String = "line"
 
     val KEY_CIRCLE: String = "circle"
@@ -59,11 +54,19 @@ companion object {
 
     val KEY_RECT: String = "rect"
 
-    val LINE: ShapeType = ShapeType(KEY_LINE)
+    val LINE: ShapeType
 
-    val CIRCLE: ShapeType = ShapeType(KEY_CIRCLE)
+    val CIRCLE: ShapeType
 
-    val RECTANGLE: ShapeType = ShapeType(KEY_RECTANGLE)
+    val RECTANGLE: ShapeType
+public constructor ()
+            : super()
+        {
+this.LINE= ShapeType(this.KEY_LINE)
+this.CIRCLE= ShapeType(this.KEY_CIRCLE)
+this.RECTANGLE= ShapeType(this.KEY_RECTANGLE)
+}
+
 
 }
                 

@@ -198,7 +198,7 @@ imageData!!.data[index3 +2]= b.toByte()
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (image as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!!
 
 openGLESImage!!.imageProcessor= ModifierOpenGLESImageProcessor.getInstance()
 openGLESImage!!.openGLESImageProperties!!.redf= basicColor!!.getRedComponent()
@@ -312,7 +312,7 @@ index += 4
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (image as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!!
 
 openGLESImage!!.imageProcessor= ModifierOpenGLESImageProcessor.getInstance()
 openGLESImage!!.openGLESImageProperties!!.alphaf= (alphaInt.toFloat()) /255f

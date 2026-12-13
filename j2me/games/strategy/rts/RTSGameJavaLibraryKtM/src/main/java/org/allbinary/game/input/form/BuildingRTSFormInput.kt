@@ -330,17 +330,17 @@ open public class BuildingRTSFormInput : RTSFormInput {
                             this.getInstance(layerManager, item, geographicMapCellPosition)
                     } else {
 
-                        var rtsLayer: RTSLayer =
+                        var positionedLayer: RTSLayer =
                             this.newUnconstructedRTSLayerInterfaceArray[itemIndex]!! as RTSLayer
 
                         var cellPoint: GPoint = geographicMapCellPosition!!.getPoint()!!
 
-                        rtsLayer!!.setPosition(
+                        positionedLayer!!.setPosition(
                             cellPoint!!.getX(),
                             cellPoint!!.getY(),
                             cellPoint!!.getZ(),
                         )
-                        rtsLayer!!
+                        positionedLayer!!
                             .geographicMapCellPositionAreaBase!!
                             .update(geographicMapInterface)
                     }

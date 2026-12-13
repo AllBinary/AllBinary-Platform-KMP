@@ -146,20 +146,24 @@ open public class UnitRTSFormInput : RTSFormInput {
                 this.getInstance(layerManager, item, geographicMapCellPosition)
         } else {
 
-            var cellPoint: GPoint = geographicMapCellPosition!!.getPoint()!!
+            var selectedCellPoint: GPoint = geographicMapCellPosition!!.getPoint()!!
 
-            var rtsLayer: RTSLayer =
+            var positionedLayer: RTSLayer =
                 this.newUnconstructedRTSLayerInterfaceArray[itemIndex]!! as RTSLayer
 
-            rtsLayer!!.setPosition(cellPoint!!.getX(), cellPoint!!.getY(), rtsLayer!!.getZP())
+            positionedLayer!!.setPosition(
+                selectedCellPoint!!.getX(),
+                selectedCellPoint!!.getY(),
+                positionedLayer!!.getZP(),
+            )
 
             var geographicMapCompositeInterface: GeographicMapCompositeInterface =
-                rtsLayer!!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface
+                positionedLayer!!.allBinaryGameLayerManagerP as GeographicMapCompositeInterface
 
             var geographicMapInterface: BasicGeographicMap =
                 geographicMapCompositeInterface!!.getGeographicMapInterface()[0]!!
 
-            rtsLayer!!.geographicMapCellPositionAreaBase!!.update(geographicMapInterface)
+            positionedLayer!!.geographicMapCellPositionAreaBase!!.update(geographicMapInterface)
         }
 
         var cellPoint: GPoint = geographicMapCellPosition!!.getMidPoint()!!

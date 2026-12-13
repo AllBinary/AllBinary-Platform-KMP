@@ -66,9 +66,9 @@ open public class AssignWaypointsUtil : Object {
 
             for (index in list.size() - 1 downTo 0) {
 
-                var waypointLayer: RTSLayer = list.get(index) as RTSLayer
+                var ownedWaypointLayer: RTSLayer = list.get(index) as RTSLayer
 
-                this.WAYPOINT_EVENT.setRtsLayer(waypointLayer)
+                this.WAYPOINT_EVENT.setRtsLayer(ownedWaypointLayer)
                 unitWaypointBehavior!!.onWaypointEvent(this.WAYPOINT_EVENT)
             }
 

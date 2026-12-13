@@ -1095,18 +1095,25 @@ open public class DemoCanvas :
                 currentDisplayableFactory!!.setRunnable(demoGameRunnable)
                 currentDisplayableFactory!!.setMyCanvas(this)
             } else {
-
-                while (this.isRunning()) {
-                    this.run3()
-                }
-
-                this.end()
+                this.runCanvasLoop()
             }
         } catch (e: Exception) {
             this.logUtil!!.put(this.commonStrings!!.EXCEPTION, this, this.commonStrings!!.RUN, e)
         }
 
         this.logUtil!!.putF(this.commonStrings!!.END_RUNNABLE, this, this.commonStrings!!.RUN)
+    }
+
+    @Throws(Exception::class)
+    open fun runCanvasLoop()
+        // nullable = true from not(false or (false and true)) = true
+    {
+
+        while (this.isRunning()) {
+            this.run3()
+        }
+
+        this.end()
     }
 
     @Throws(Exception::class)

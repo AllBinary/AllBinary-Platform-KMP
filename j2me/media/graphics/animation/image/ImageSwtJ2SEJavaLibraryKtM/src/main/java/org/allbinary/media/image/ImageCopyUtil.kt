@@ -101,7 +101,7 @@ private constructor ()
                                     
     var image: Image = originalImage
 
-image= this.openGLUtil!!.addImage(image)!!
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)!!
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return image
@@ -150,9 +150,9 @@ image= this.openGLUtil!!.addImage(image)!!
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!!
 
-originalImage2= openGLESImage!!.openGLBitmap!!.getImage()!!
+originalImage2= SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)!!
 
                                     }
                                 
@@ -184,7 +184,7 @@ image= SwtMutableImage(SwtDeviceComponent.createImage(originalImmutableImage!!.i
 
                         }
                             
-image= this.openGLUtil!!.addImage(image)!!
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)!!
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return image
@@ -222,7 +222,7 @@ image= this.openGLUtil!!.addImage(image)!!
                                     {
                                     
     
-                        if(this.openGLESImageExclusionUtil!!.isCustomScaling(originalImage))
+                        if(SwtOpenGLESImageBridge.isCustomScaling(this.openGLESImageExclusionUtil, originalImage))
                         
                                     {
                                     
@@ -237,9 +237,9 @@ image= this.openGLUtil!!.addImage(image)!!
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!!
 
-originalImage2= openGLESImage!!.openGLBitmap!!.getImage()!!
+originalImage2= SwtOpenGLESImageBridge.getBitmapImage(openGLESImage)!!
 
                                     }
                                 
@@ -327,7 +327,7 @@ image= SwtImmutableImage(originalImmutableImage!!.getName(), PostLoadSwtImmutabl
 
                         }
                             
-image= this.openGLUtil!!.addImage(image)!!
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)!!
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return image
@@ -381,7 +381,7 @@ image= this.openGLUtil!!.addImage(image)!!
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (originalImage as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(originalImage)!!
 
 
     var openGLESImageProperties: OpenGLESImageProperties = openGLESImage!!.openGLESImageProperties
@@ -408,14 +408,14 @@ openGLESImageProperties!!.scaleY2 += 1.0f /openGLHeight
 
                                     }
                                 
-image= openGLESImage
+image= SwtOpenGLESImageBridge.asImage(openGLESImage)!!
 
                                     }
                                 
                         else {
                             image= originalImage
 
-    var openGLESImage: OpenGLESImage = this.openGLUtil!!.addImage(image) as OpenGLESImage
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(SwtOpenGLESImageBridge.addImage(this.openGLUtil, image))!!
 
 
     var openGLESImageProperties: OpenGLESImageProperties = openGLESImage!!.openGLESImageProperties
@@ -473,7 +473,7 @@ openGLESImageProperties!!.scaleY= 1.0f
 
                         }
                             
-image= openGLESImage
+image= SwtOpenGLESImageBridge.asImage(openGLESImage)!!
 
                         }
                             
@@ -543,7 +543,7 @@ image= SwtImmutableImage(originalImage!!.getName(), SwtDeviceComponent.createIma
 
                         }
                             
-image= this.openGLUtil!!.addImage(image)!!
+image= SwtOpenGLESImageBridge.addImage(this.openGLUtil, image)!!
 
                         }
                             

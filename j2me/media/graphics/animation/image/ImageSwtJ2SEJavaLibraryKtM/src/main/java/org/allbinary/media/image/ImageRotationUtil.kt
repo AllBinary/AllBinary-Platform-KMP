@@ -83,7 +83,7 @@ private constructor ()
                         
                                     {
                                     
-    var openGLESImage: OpenGLESImage = (image as OpenGLESImage)
+    var openGLESImage: OpenGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image)!!
 
 openGLESImage!!.openGLESImageProperties!!.angle= totalAngle
 

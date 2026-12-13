@@ -40,6 +40,7 @@ import javax.xml.transform.stream.StreamResult
 import org.allbinary.logic.communication.log.LogUtil
 import org.allbinary.logic.java.bool.BooleanFactory
 import org.allbinary.logic.java.characters.CharacterSetData
+import org.allbinary.data.tree.dom.XslHelper
 import org.w3c.dom.Document
 import org.xml.sax.InputSource
 
@@ -78,7 +79,7 @@ var document = document
     var streamResult: StreamResult = StreamResult(byteArrayOutputStream)
 
 
-    var copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()!!
+    var copyTransformerFactory: TransformerFactory = XslHelper.getInstance()!!.newTransformerFactory()!!
 
 
     var copyTransformer: Transformer = copyTransformerFactory!!.newTransformer()!!
@@ -136,9 +137,15 @@ this.ignoreDeclaration= ignoreDeclaration
     var booleanFactory: BooleanFactory = BooleanFactory.getInstance()!!
 
 
-    var transformerFactory: TransformerFactory = TransformerFactory.newInstance()!!
+    var transformerFactory: TransformerFactory = XslHelper.getInstance()!!.newTransformerFactory()!!
 
-transformerFactory!!.setAttribute(this.INDENT_NUMBER, indent)
+
+        try {
+            transformerFactory!!.setAttribute(this.INDENT_NUMBER, indent)
+} catch(e: IllegalArgumentException)
+            {
+}
+
 
     var transformer: Transformer = transformerFactory!!.newTransformer()!!
 
